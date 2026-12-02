@@ -1,4 +1,25 @@
+<<<<<<< HEAD
 ﻿.venv/
 __pycache__/
 *.pyc
 .env
+=======
+# Virtual Environment
+.venv/
+
+# ChromaDB
+RAG/chromadb/
+
+# Data files
+RAG/data/
+
+# Temporary files
+temps/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+>>>>>>> origin/main
