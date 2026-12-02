@@ -113,15 +113,21 @@ def process_pdf(directory):
         except Exception as e:
             print(f"Error processing {source_file}: {e}")
 
-
 def retrieve(query, top_k=5):
+    try:
+        result = client.models.embed_content(
+            model="gemini-embedding-2",
+            contents=query
+        )
 
-    result = client.models.embed_content(
-        model="gemini-embedding-2",
-        contents=query
-    )
+        query_embedding = result.embeddings[0].values
 
-    query_embedding = result.embeddings[0].values
+    except Exception as e:
+        print(f"Embedding error: {e}")
+        return None
+
+    if collection.count() == 0:
+        return None
 
     results = collection.query(
         query_embeddings=[query_embedding],

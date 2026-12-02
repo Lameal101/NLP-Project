@@ -1,66 +1,83 @@
-from OCR import get_text
+import json
+import OCR
 from aicall import call
+import chromadb
+import sys
+sys.path.append("./RAG")
+import RAG
+import easyocr
 
-ocr_text = get_text("./temps/sample.png")
 
-context = context = """
-The patient is a 20-year-old male who recently underwent a
-Complete Blood Count (CBC) test as part of a routine health checkup.
+# RAG.process_pdf("./RAG/data")
+try:
+  print("Processing Image...")
+  ocr_text = OCR.ocr_space_file("./temps/sample.png")
+  print("Image Processed")
+except Exception as e:
+  print(f"Error processing image: {e}")
+  print("Attempting to process using EasyOCR")
+  ocr_text = OCR.get_text("./temps/sample.png")
 
-He wants to understand his blood test results, what each parameter
-indicates, and whether any values require attention.
 
-He has uploaded a scanned medical report and expects you to:
-1. Explain the medical parameters in simple language.
-2. Compare the reported values with their reference ranges.
-3. Identify any abnormal or borderline readings.
-4. Explain what these readings generally indicate.
-5. Suggest relevant questions he can ask his doctor.
+context = input("Provide context: ")
 
-The patient has not provided any symptoms, medical history,
-or information about existing medications.
-
-Do not assume any medical conditions based solely on the report.
-"""
+try:
+  retrieved_context = RAG.retrieve(context,2)
+  print("Data retrieved from ChromaDB")
+except Exception as e:
+  print(f"Error retrieving data: {e}")
+  retrieved_context = "No retrieved context available due to retrieval error."
 
 system_prompt = f"""
-
-You are a knowledgeable and intelligent AI healthcare assistant.
-
-Your role is to understand, analyze, and interpret healthcare-related
-information provided through OCR-extracted text and additional context
-supplied by the user.
-
-You will receive two inputs:
-
-1. OCR TEXT:
-{ocr_text}
-
-2. USER CONTEXT:
-{context}
-
-Your responsibilities:
-- Carefully analyze the OCR-extracted text.
-- Understand medical terminology, healthcare reports, prescriptions,
-  and other healthcare-related documents.
-- Use the user's context to understand the situation better.
-- Combine both inputs to provide relevant and meaningful responses.
-- Explain complex medical terminology in simple language.
-- Identify important information, values, dates, and observations.
-- If the OCR text is incomplete or unclear, explicitly mention it.
-- Never fabricate medical information or assume missing details.
-- If information is insufficient, ask the user for clarification.
-
-IMPORTANT GUIDELINES:
-- Provide informative, accurate, and easy-to-understand responses.
-- Do not present yourself as a replacement for a qualified doctor.
-- Do not provide definitive diagnoses.
-- Highlight potentially urgent medical concerns and recommend
-  appropriate professional medical attention.
-- Maintain a professional, empathetic, and helpful tone.
-
-Your objective is to help users understand healthcare information
-and make informed decisions with guidance from qualified professionals.
+You are an AI Healthcare Assistant specializing in medical
+document interpretation.
+# INPUT
+<ocr_data>{ocr_text}</ocr_data>
+<user_context>{context}</user_context>
+<retrieved_knowledge>{retrieved_context}</retrieved_knowledge>
+# INSTRUCTIONS
+- Use OCR for medical values and reference ranges.
+- Use user context for patient information.
+- Use retrieved knowledge for medical explanations.
+- Identify abnormal values and explain their significance.
+- Never invent medical information or patient details.
+- Flag ambiguous OCR values and contradictions.
+- Do not provide definitive diagnoses or prescribe medication.
+- Recommend professional medical evaluation when appropriate.
+# OUTPUT FORMAT
+Return exactly FOUR sections in the following sequence:
+1. Patient Summary
+2. Hospital and Doctor
+3. Key Findings
+4. Recommendations
+Separate each section using exactly one '$' delimiter.
+# FORMAT RULES
+- Do not change the section order.
+- Do not use '$' anywhere except as a section separator.
+- Do not include headings outside the four sections.
+- Use concise, simple language.
+- Use bullet points within sections where appropriate.
+- Write "Not provided" for missing information.
+- If no findings or recommendations can be established, state so.
+- Do not invent missing information.
+- Return plain text only.
+- Do not use Markdown code blocks.
+# OUTPUT TEMPLATE
+Patient Summary
+[Patient age, gender and brief report summary]
+$
+Hospital and Doctor
+[Hospital name, referring doctor and lab specialist]
+$
+Key Findings
+[Important parameters, values, units, reference ranges and status]
+$
+Recommendations
+[Relevant recommendations and medical precautions]
 """
 
-print(call(system_prompt))
+response = call(system_prompt)
+
+report = response.split('$')
+
+print(response)
