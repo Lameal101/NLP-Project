@@ -15,8 +15,15 @@ __pycache__/
 RAG/__pycache__
 *.pyc
 
-# Environment variables
+__pycache__/aicall.cpython-314.pyc
+__pycache__/aicall.cpython-314.pyc
 .env
-
-# Next.js
-mp-app/
+__pycache__/aicall.cpython-314.pyc
+__pycache__/OCR.cpython-314.pyc
+chromadb/c0119ff7-752c-40a4-bfb5-913d5e5bf9d3/data_level0.bin
+chromadb/c0119ff7-752c-40a4-bfb5-913d5e5bf9d3/header.bin
+chromadb/c0119ff7-752c-40a4-bfb5-913d5e5bf9d3/length.bin
+chromadb/c0119ff7-752c-40a4-bfb5-913d5e5bf9d3/link_lists.bin
+chromadb/chroma.sqlite3
+RAG/chromadb/chroma.sqlite3
+report.txt
