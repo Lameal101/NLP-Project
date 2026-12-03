@@ -15,10 +15,10 @@ def call(text):
             "content": f"{text}"
         }
         ],
-        temperature=1,
+        temperature=0.2,
         max_completion_tokens=2048,
         top_p=1,
-        reasoning_effort="medium",
+        reasoning_effort="high",
         stream=True,
         stop=None
     )

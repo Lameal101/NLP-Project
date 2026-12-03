@@ -12,7 +12,11 @@ temps/
 
 # Python cache
 __pycache__/
+RAG/__pycache__
 *.pyc
 
 # Environment variables
 .env
+
+# Next.js
+mp-app/

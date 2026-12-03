@@ -1,0 +1,16 @@
+Patient Summary
+20-year-old male (as per report) / 21-year-old male (as per user) – CBC performed, all measured parameters fall within normal limits. No prior or ongoing diseases reported. $
+Hospital and Doctor
+SHANTI MULTISPECIALITY HOSPITAL, Referring Doctor: Dr. Mehta, Lab Technician: R. Kumar, Authorized Signatory: Dr. Anjali Rao, MD (Pathology). $
+Key Findings
+- Hemoglobin: 14.2 g/dL (Reference 13.0‑17.0) – Normal  
+- Total WBC Count: 7,800 /µL (Reference 4,000‑11,000) – Normal  
+- Platelet Count: 2.1 Lakhs/µL (Reference 1.5‑4.5 Lakhs) – Normal  
+- RBC Count: 5.1 Million/µL (Reference 4.5‑5.9 Million) – Normal  
+- Hematocrit: 42.5 % (Reference 40‑50 %) – Normal $
+Recommendations
+- No abnormal findings; continue routine health maintenance.  
+- Maintain a balanced diet, regular physical activity, and adequate hydration.  
+- Consider repeating a CBC annually or as advised by your physician.  
+- Seek medical attention if you develop symptoms such as unexplained fatigue, bruising, bleeding, or signs of infection.  
+- Verify and update personal details (age) with the healthcare provider to ensure accurate records.

@@ -26,7 +26,7 @@ def get_file_hash(file_path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
-def embedding(documents, file_hash, source_file):
+def embedding(documents, file_hash, source_file): #Embedding into vectorDB
 
     embeddings = []
 
@@ -60,9 +60,52 @@ def embedding(documents, file_hash, source_file):
         ids=ids,
         metadatas=metadatas
     )
+    
+def process_single(pdf_file): #For andding new files
+    pdf_dir = Path(pdf_file)
+    source_file = str(pdf_file.relative_to(pdf_dir))
+    file_hash = get_file_hash(pdf_file)
 
+    existing = collection.get(
+        where={"source_file": source_file},
+        include=["metadatas"]
+    )
 
-def process_pdf(directory):
+    if existing["metadatas"]:
+
+        old_hash = existing["metadatas"][0]["file_hash"]
+
+        if old_hash == file_hash:
+            print(f"Skipping unchanged file: {source_file}")
+            return
+
+        collection.delete(
+            where={"source_file": source_file}
+        )
+
+        print(f"Updating modified file: {source_file}")
+
+    else:
+        print(f"Processing new file: {source_file}")
+
+    try:
+
+        loader = PyPDFLoader(str(pdf_file))
+        documents = loader.load()
+
+        for doc in documents:
+            doc.metadata["source_file"] = source_file
+        
+        split_docs = text_splitter.split_documents(documents)
+
+        embedding(split_docs, file_hash, source_file)
+
+        print(f"Stored {len(split_docs)} chunks.")
+
+    except Exception as e:
+        print(f"Error processing {source_file}: {e}")
+
+def process_full(directory): #run it only once
 
     pdf_dir = Path(directory)
     pdf_files = list(pdf_dir.rglob("*.pdf"))
